@@ -1,4 +1,6 @@
 ﻿
+H// Probe.Run();
+
 Hero yaroslav = new Hero("Ярослав", 100);
 Hero anastasia = new Hero("Анастасия", 90);
 Hero artem = new Hero("Артём", 120);
@@ -8,25 +10,45 @@ Hero sergey = new Hero("Сергей", 110);
 alexander.TakeDamage(10);
 alexander.Heal(10);
 
-List<Hero> heroes = new List<Hero>();
-heroes.Add(yaroslav);
-heroes.Add(anastasia);
-heroes.Add(artem);
-heroes.Add(alexander);
-heroes.Add(sergey);
+Guild guild = new Guild("Гильдия героев");
+guild.Heroes.Add(yaroslav);
+guild.Heroes.Add(anastasia);
+guild.Heroes.Add(artem);
+guild.Heroes.Add(alexander);
+guild.Heroes.Add(sergey);
 
-Console.WriteLine($"В списке: {heroes.Count}");
+Console.WriteLine($">>> {guild.Name}: перекличка <<<");
+Console.WriteLine($"Участников: {guild.Heroes.Count}");
 
-if (heroes.Count > 0) {
-    Console.WriteLine($"Первый: {heroes[0].Name}");
-    Console.WriteLine($"Последний: {heroes[heroes.Count - 1].Name}");
+if (guild.Heroes.Count > 0) {
+    Console.WriteLine($"Первый: {guild.Heroes[0].Name}");
+    Console.WriteLine($"Последний: {guild.Heroes[guild.Heroes.Count - 1].Name}");
 }
 
 Console.WriteLine();
-foreach (Hero hero in heroes) {
+foreach (Hero hero in guild.Heroes) {
     Console.WriteLine(hero.GetInfo());
     Console.WriteLine();
 }
+
+int strongCount = 0;
+foreach (Hero hero in guild.Heroes) {
+    if (hero.Health >= 120) {
+        strongCount += 1;
+    }
+}
+Console.WriteLine($"Могут нести тяжёлые ящики (здоровье от 120): {strongCount}");
+
+if (guild.Heroes.Count > 0) {
+    Hero strongest = guild.Heroes[0];
+    foreach (Hero hero in guild.Heroes) {
+        if (hero.Health > strongest.Health) {
+            strongest = hero;
+        }
+    }
+    Console.WriteLine($"Самый здоровый: {strongest.Name} ({strongest.Health})");
+}
+
 
 // Game cyberpunk = new Game("   Cyberpunk 2077   ", "2020", "RPG", -5);
 // Game witcher = new Game("The Witcher 3", "2015", "RPG", 9.5);
